@@ -1,0 +1,4 @@
+#ifndef TVFORGE_GR_COMPAT_SYNC_INTERPOLATOR_H
+#define TVFORGE_GR_COMPAT_SYNC_INTERPOLATOR_H
+#include <gnuradio/block.h>
+#endif
