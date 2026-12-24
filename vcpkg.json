@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "tvforge",
+  "version": "1.5.0",
+  "description": "Dependencies of the Windows build (Qt itself comes from the Qt installer)",
+  "builtin-baseline": "9eec002df1cd109f8f104cd966a763daf9751489",
+  "dependencies": [
+    {
+      "name": "ffmpeg",
+      "default-features": false,
+      "features": [
+        "avcodec",
+        "avdevice",
+        "avformat",
+        "swresample",
+        "swscale",
+        "gpl",
+        "x264",
+        "x265",
+        "srt",
+        "dav1d"
+      ]
+    },
+    {
+      "name": "fftw3",
+      "features": [ "sse2", "avx", "avx2" ]
+    },
+    "libusb",
+    "pthreads"
+  ]
+}

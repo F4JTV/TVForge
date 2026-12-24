@@ -1,0 +1,11 @@
+module TVForgeTouch
+Button 1.0 Button.qml
+CheckBox 1.0 CheckBox.qml
+ComboBox 1.0 ComboBox.qml
+Slider 1.0 Slider.qml
+SpinBox 1.0 SpinBox.qml
+TabBar 1.0 TabBar.qml
+TabButton 1.0 TabButton.qml
+TextField 1.0 TextField.qml
+internal Chevron Chevron.qml
+internal Tick Tick.qml

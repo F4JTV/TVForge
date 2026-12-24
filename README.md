@@ -105,7 +105,7 @@ satellite receivers, set-top boxes, TV sets and amateur DATV/ATV receivers
 | Linux (Ubuntu 24.04+, Debian 12+) | `./build.sh` | `build/tvforge` |
 | Linux, Debian package | `./make_deb.sh` | `tvforge_1.5.0~ubuntu24.04_amd64.deb` (named after the distribution it was built on) |
 | Linux, AppImage (Ubuntu 22.04+) | `./make_appimage.sh` | `TVForge-1.5.0-x86_64.AppImage` |
-| Windows (Visual Studio 2022) | `build_windows.bat` | `dist\TVForge-1.5.0-win64-setup.exe` and `dist\TVForge-1.5.0-win64-portable.zip` |
+| Windows (Visual Studio 2022 or 2026) | `build_windows.bat` | `dist\TVForge-1.5.0-win64-setup.exe` and `dist\TVForge-1.5.0-win64-portable.zip` |
 | Android | `./build_android.sh` | `TVForge-1.5.0-arm64-v8a.apk` |
 
 ### Linux
@@ -152,18 +152,22 @@ The HackRF udev rules still come from the system (`sudo apt install hackrf`).
 
 ### Windows
 
-Install Visual Studio 2022 (workload "Desktop development with C++", which
-includes CMake, Ninja and vcpkg), Qt 6.5 or later for MSVC 2022 64-bit (Qt
-online installer) and, for the installer, Inno Setup 6.3 or later. Then, in
-the **x64 Native Tools Command Prompt for VS 2022**:
+Install Visual Studio 2022 or 2026, or its Build Tools (workload "Desktop
+development with C++", which includes CMake, Ninja and vcpkg), Qt 6.5 or later
+for MSVC 2022 64-bit (Qt online installer) and, for the installer, Inno Setup
+6.3 or later. Then, in the **x64 Native Tools Command Prompt for VS**:
 
 ```bat
 build_windows.bat C:\Qt\6.8.3\msvc2022_64
 ```
 
 vcpkg builds FFmpeg (with x264, x265, SRT, dav1d), FFTW, libusb and pthreads
-from `vcpkg.json` (the first time takes a while). The script deploys Qt with
-`windeployqt` and writes in `dist\`:
+from `vcpkg.json`: the first build is long and needs an Internet connection,
+the next ones take the libraries from the vcpkg cache. The `builtin-baseline`
+of `vcpkg.json` is the vcpkg release the library versions come from
+(2026.10.16: FFmpeg 9.0.2); the vcpkg shipped with Visual Studio refuses a
+manifest without it. The script deploys Qt with `windeployqt` and writes in
+`dist\`:
 
 - `TVForge\`: the program, ready to run
 - `TVForge-1.5.0-win64-setup.exe`: installer (Start menu entry, uninstaller)
@@ -174,6 +178,9 @@ from `vcpkg.json` (the first time takes a while). The script deploys Qt with
 
 Cameras and microphones are DirectShow devices. libhackrf is built into the
 program (`src/third_party/libhackrf`).
+
+If a source file does not compile, the script still builds all the others and
+writes every error to `build-win\errors.log`.
 
 ### Android
 
