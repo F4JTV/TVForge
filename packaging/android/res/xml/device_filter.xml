@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Great Scott Gadgets USB ids (vendor 0x1d50) -->
+<resources>
+    <usb-device vendor-id="7504" product-id="24713" /> <!-- HackRF One  0x6089 -->
+    <usb-device vendor-id="7504" product-id="24651" /> <!-- Jawbreaker  0x604b -->
+    <usb-device vendor-id="7504" product-id="52245" /> <!-- rad1o       0xcc15 -->
+</resources>

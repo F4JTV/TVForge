@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.tvforge.TVForge</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>TVForge</name>
+  <developer id="org.tvforge">
+    <name>TVForge Contributors</name>
+  </developer>
+  <summary>DVB and analogue TV test transmitter for HackRF</summary>
+  <description>
+    <p>
+      TVForge encodes a camera, a video file, a test pattern or a network stream
+      (or replays a transport stream) and transmits it with a HackRF as a DVB-T,
+      DVB-T2, DVB-S or DVB-S2 signal, or as an analogue PAL B/G or SECAM L channel
+      with NICAM stereo, teletext and WSS, or as amateur FM-ATV, to test receivers
+      through a coaxial cable. Presets cover amateur DATV (QO-100, 70/23/13 cm) and ATV.
+    </p>
+  </description>
+  <launchable type="desktop-id">tvforge.desktop</launchable>
+  <categories>
+    <category>AudioVideo</category>
+    <category>HamRadio</category>
+  </categories>
+  <releases>
+    <release version="1.5.0" date="2026-12-23"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

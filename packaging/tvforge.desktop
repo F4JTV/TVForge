@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=TVForge
+GenericName=DVB and analogue TV test transmitter
+Comment=Transmit DVB-T, DVB-T2, DVB-S, DVB-S2, PAL and SECAM test signals with a HackRF
+Exec=tvforge
+Icon=tvforge
+Terminal=false
+Categories=AudioVideo;Video;HamRadio;Engineering;
+Keywords=DVB;DVB-T;DVB-T2;DVB-S;DVB-S2;PAL;SECAM;NICAM;teletext;HackRF;SDR;TNT;DATV;
