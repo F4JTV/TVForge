@@ -1,1 +1,22 @@
-
+# libhackrf (BSD-3-Clause), see README.TVForge
+add_library(hackrf_bundled STATIC libhackrf/hackrf.c)
+target_include_directories(hackrf_bundled PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(hackrf_bundled PRIVATE
+    LIBRARY_VERSION="0.10.0" LIBRARY_RELEASE="2026.01.3+tvforge")
+if(ANDROID)
+    target_compile_definitions(hackrf_bundled PRIVATE DISABLE_USB_DEVICE_DISCOVERY)
+endif()
+target_include_directories(hackrf_bundled PRIVATE ${LIBUSB_INCLUDE_DIR})
+target_link_libraries(hackrf_bundled PUBLIC ${LIBUSB_LIBRARY})
+if(TARGET PThreads4W::PThreads4W)
+    target_link_libraries(hackrf_bundled PUBLIC PThreads4W::PThreads4W)
+else()
+    target_link_libraries(hackrf_bundled PUBLIC Threads::Threads)
+endif()
+if(MSVC)
+    # C5286, C5287: enum types mixed on purpose in the libusb request types
+    target_compile_options(hackrf_bundled PRIVATE /W1 /wd5286 /wd5287)
+else()
+    target_compile_options(hackrf_bundled PRIVATE -w)
+endif()
+set_target_properties(hackrf_bundled PROPERTIES POSITION_INDEPENDENT_CODE ON C_STANDARD 99)

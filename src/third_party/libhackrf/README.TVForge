@@ -1,0 +1,9 @@
+libhackrf from https://github.com/greatscottgadgets/hackrf (host/libhackrf),
+commit 6166455ade2685559d2472e8ec8e178f5279bd14 (release 2026.01.3+).
+BSD 3-clause licence (see the header of hackrf.c).
+
+Built into TVForge on Windows and Android (and on Linux with
+-DTVFORGE_BUNDLED_HACKRF=ON). TVForge changes, marked "TVForge":
+  - hackrf_open_by_fd(): open a device from a USB file descriptor (Android)
+  - DISABLE_USB_DEVICE_DISCOVERY: no libusb enumeration (Android)
+  - winsock2.h included for struct timeval (Windows)
